@@ -1022,7 +1022,7 @@ public class RetroCamPlugin: NSObject, FlutterPlugin {
         }
 
         let ciContext = self.ciContext
-        let videoComposition = AVVideoComposition(asset: asset) { request in
+                let videoComposition = AVMutableVideoComposition(asset: asset) { request in
             autoreleasepool {
                 let image = self.applyLivePhotoFilters(
                     to: request.sourceImage,
@@ -1730,7 +1730,7 @@ public class RetroCamPlugin: NSObject, FlutterPlugin {
             if let v = cachedLensParams["chromaticAberration"] as? Double { p.chromaticAberration = Float(v) }
             if let v = cachedLensParams["bloom"] as? Double { p.bloomAmount = Float(v) }
             if let v = cachedLensParams["distortion"] as? Double { p.lensDistortion = Float(v) }
-            if let v = cachedLensParams["softFocus"] as? Double { p.softFocus = Float(v) }
+                        // if let v = cachedLensParams["softFocus"] as? Double { p.softFocus = Float(v) }
             if let v = cachedLensParams["exposure"] as? Double { p.exposureOffset = Float(v) }
             if let v = cachedLensParams["contrast"] as? Double { p.contrast = Float(1.0 + v) }
             if let v = cachedLensParams["saturation"] as? Double { p.saturation = Float(1.0 + v) }
